@@ -41,6 +41,10 @@ typedef uint32_t matrix_row_t;
 extern "C" {
 #endif
 
+#ifdef CUSTOM_MATRIX_ONCHANGED
+void matrix_onchanged_custom(matrix_row_t new_matrix[])
+#endif
+
 /* number of matrix rows */
 uint8_t matrix_rows(void);
 /* number of matrix columns */

@@ -285,6 +285,11 @@ static uint8_t get_mods_for_report(void) {
 void send_6kro_report(void) {
     keyboard_report->mods = get_mods_for_report();
 
+#ifdef CUSTOM_SEND_REPORT
+    if (send_keyboard_report_custom(keyboard_report))
+        return;
+#endif
+
 #ifdef PROTOCOL_VUSB
     host_keyboard_send(keyboard_report);
 #else
@@ -302,6 +307,10 @@ void send_6kro_report(void) {
 void send_nkro_report(void) {
     nkro_report->mods = get_mods_for_report();
 
+#ifdef CUSTOM_SEND_REPORT
+    if (send_keyboard_report_custom(keyboard_report))
+        return;
+#endif
     static report_nkro_t last_report;
 
     /* Only send the report if there are changes to propagate to the host. */

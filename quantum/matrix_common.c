@@ -138,7 +138,6 @@ __attribute__((weak)) void matrix_init_custom(void) {}
 __attribute__((weak)) bool matrix_scan_custom(matrix_row_t current_matrix[]) {
     return true;
 }
-
 #ifdef SPLIT_KEYBOARD
 __attribute__((weak)) void matrix_slave_scan_kb(void) {
     matrix_slave_scan_user();
@@ -168,13 +167,17 @@ __attribute__((weak)) void matrix_init(void) {
 __attribute__((weak)) uint8_t matrix_scan(void) {
     bool changed = matrix_scan_custom(raw_matrix);
 
-#ifdef SPLIT_KEYBOARD
+#ifdef SPLIT_KEYBOARDSPLIT_KEYBOARD
     changed = debounce(raw_matrix, matrix + thisHand, ROWS_PER_HAND, changed) | matrix_post_scan();
 #else
     changed = debounce(raw_matrix, matrix, ROWS_PER_HAND, changed);
     matrix_scan_kb();
 #endif
-
+#ifdef CUSTOM_MATRIX_ONCHANGED
+    if (changed){
+        matrix_onchanged_custom(matrix);
+    }
+#endif
     return changed;
 }
 

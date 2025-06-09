@@ -30,6 +30,10 @@ extern report_keyboard_t *keyboard_report;
 extern report_nkro_t *nkro_report;
 #endif
 
+#ifdef CUSTOM_SEND_REPORT
+bool send_keyboard_report_custom(report_keyboard_t *keyboard_report);
+#endif
+
 void send_keyboard_report(void);
 
 /* key */
