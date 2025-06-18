@@ -32,7 +32,8 @@
         "xutility": "c",
         "chrono": "c",
         "xhash": "c",
-        "xtree": "c"
+        "xtree": "c",
+        "cmath": "c"
     },
     "[markdown]": {
         "editor.trimAutoWhitespace": false,
