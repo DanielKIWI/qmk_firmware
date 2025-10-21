@@ -311,7 +311,8 @@ bool pre_process_record_kb(uint16_t keycode, keyrecord_t *record) {
         event[3]            = ORYX_STOP_BIT;
         raw_hid_send_oryx(event, sizeof(event));
     }
-    return true;
+    return pre_process_record_user(keycode, record);
+    // return true;
 }
 
 void layer_state_set_oryx(layer_state_t state) {

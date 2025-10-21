@@ -71,6 +71,10 @@ extern matrix_row_t matrix[MATRIX_ROWS];     // debounced values
 extern uint8_t thisHand, thatHand;
 #endif
 
+#ifdef CUSTOM_MATRIX_ONCHANGED
+__attribute__((weak)) void matrix_onchanged_custom(matrix_row_t new_matrix[]) {}
+#endif
+
 // user-defined overridable functions
 __attribute__((weak)) void matrix_init_pins(void);
 __attribute__((weak)) void matrix_read_cols_on_row(matrix_row_t current_matrix[], uint8_t current_row);
